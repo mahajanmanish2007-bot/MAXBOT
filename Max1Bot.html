@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Max AgriAI | Smart Crop Advisory Platform</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#f5f8ff;
+  --bg2:#edf3ff;
+  --text:#0f172a;
+  --muted:#556070;
+  --card:rgba(255,255,255,.72);
+  --border:rgba(15,23,42,.08);
+  --shadow:0 20px 60px rgba(15,23,42,.12);
+  --primary:#2563eb;
+  --primary2:#7c3aed;
+  --accent:#22c55e;
+  --danger:#ef4444;
+}
+
+[data-theme="dark"]{
+  --bg:#07111f;
+  --bg2:#0b1628;
+  --text:#e5eefc;
+  --muted:#a7b4c6;
+  --card:rgba(10,18,33,.72);
+  --border:rgba(255,255,255,.08);
+  --shadow:0 20px 60px rgba(0,0,0,.4);
+  --primary:#60a5fa;
+  --primary2:#a78bfa;
+  --accent:#4ade80;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(135deg,var(--bg),var(--bg2));
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+a{text-decoration:none;color:inherit}
+button,input,textarea{font:inherit}
+
+.container{
+  width:min(1180px,92%);
+  margin:auto;
+}
+
+.section{
+  padding:96px 0;
+  position:relative;
+}
+
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  backdrop-filter:blur(18px);
+  background:color-mix(in srgb, var(--bg) 75%, transparent);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-wrap{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:76px;
+  gap:20px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:800;
+}
+
+.logo-mark{
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  color:#fff;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  box-shadow:var(--shadow);
+}
+
+.nav{
+  display:flex;
+  gap:26px;
+  color:var(--muted);
+  font-weight:500;
+}
+
+.nav a:hover{color:var(--text)}
+.nav-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.theme-toggle,.menu-toggle{
+  width:44px;
+  height:44px;
+  border:none;
+  border-radius:14px;
+  background:var(--card);
+  color:var(--text);
+  box-shadow:var(--shadow);
+  cursor:pointer;
+  border:1px solid var(--border);
+}
+
+.menu-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;padding:0 12px}
+.menu-toggle span{display:block;height:2px;width:100%;background:var(--text);border-radius:4px}
+
+.hero-grid,.chat-layout,.two-col,.footer-grid{
+  display:grid;
+  gap:28px;
+}
+
+.hero-grid{
+  grid-template-columns:1.15fr .85fr;
+  align-items:center;
+}
+
+.eyebrow{
+  display:inline-block;
+  padding:8px 14px;
+  border-radius:999px;
+  background:rgba(37,99,235,.1);
+  color:var(--primary);
+  font-weight:700;
+  font-size:.85rem;
+  margin-bottom:16px;
+}
+
+.hero h1{
+  font-size:clamp(2.4rem,5vw,4.8rem);
+  line-height:1.02;
+  margin-bottom:18px;
+}
+
+.hero p,.section-title p,.dashboard-card p,.feature-card p,.advice-item p,.workflow-step p,.footer p,.footer a,.chat-suggestions h3{
+  color:var(--muted);
+}
+
+.hero-actions{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  margin:30px 0 26px;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px 22px;
+  border-radius:16px;
+  border:1px solid var(--border);
+  cursor:pointer;
+  transition:.3s ease;
+  font-weight:700;
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:#fff;
+}
+
+.btn-secondary{
+  background:var(--card);
+  color:var(--text);
+}
+
+.btn:hover,.chip:hover,.theme-toggle:hover,.menu-toggle:hover{
+  transform:translateY(-2px);
+}
+
+.hero-metrics,.stats-grid,.features-grid,.dashboard-grid{
+  display:grid;
+  gap:18px;
+}
+
+.hero-metrics{
+  grid-template-columns:repeat(3,1fr);
+}
+
+.metric-card,.stat-card,.dashboard-card,.feature-card,.glass,.contact-form{
+  background:var(--card);
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(18px);
+}
+
+.metric-card,.stat-card{
+  padding:18px;
+  border-radius:20px;
+}
+
+.metric-card strong,.stat-card h3,.card-big-value{
+  font-size:1.7rem;
+  display:block;
+}
+
+.hero-panel{
+  border-radius:28px;
+  padding:22px;
+}
+
+.panel-header,.chat-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:18px;
+}
+
+.status-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 0 8px rgba(34,197,94,.15);
+}
+
+.hero-preview{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+}
+
+.preview-card{
+  padding:18px;
+  border-radius:22px;
+  background:rgba(255,255,255,.08);
+  border:1px solid var(--border);
+}
+
+.preview-card.accent{
+  background:linear-gradient(135deg, rgba(37,99,235,.2), rgba(124,58,237,.15));
+}
+
+.section-title{
+  text-align:center;
+  max-width:760px;
+  margin:0 auto 30px;
+}
+
+.section-title h2,.hero h1{
+  letter-spacing:-.04em;
+}
+
+.chat-layout,.two-col{
+  grid-template-columns:1.2fr .8fr;
+  align-items:start;
+}
+
+.chat-window,.chat-suggestions,.pest-box,.advice-box,.contact-form{
+  border-radius:28px;
+  padding:24px;
+}
+
+.chat-messages{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  min-height:260px;
+  padding:10px 0 22px;
+}
+
+.message{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+}
+
+.message.user{justify-content:flex-end}
+.message.user .avatar{display:none}
+
+.avatar{
+  width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:#fff;font-weight:800;flex:0 0 auto;
+}
+
+.bubble{
+  max-width:72%;
+  padding:14px 16px;
+  border-radius:18px;
+  background:rgba(37,99,235,.08);
+  border:1px solid var(--border);
+}
+
+.message.user .bubble{
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:#fff;
+}
+
+.chat-input{
+  display:flex;
+  gap:12px;
+}
+
+.chat-input input,.form-row input,.contact-form textarea{
+  width:100%;
+  padding:14px 16px;
+  border-radius:16px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.35);
+  color:var(--text);
+  outline:none;
+}
+
+[data-theme="dark"] .chat-input input,
+[data-theme="dark"] .form-row input,
+[data-theme="dark"] .contact-form textarea{
+  background:rgba(255,255,255,.04);
+}
+
+.chat-suggestions{
+  position:sticky;
+  top:96px;
+}
+
+.chip{
+  width:100%;
+  text-align:left;
+  margin-top:12px;
+  padding:12px 14px;
+  border-radius:14px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.2);
+  color:var(--text);
+  cursor:pointer;
+  transition:.3s ease;
+}
+
+.live-pill{
+  padding:8px 12px;
+  border-radius:999px;
+  background:rgba(34,197,94,.12);
+  color:var(--accent);
+  font-weight:700;
+}
+
+.stats-grid{
+  grid-template-columns:repeat(4,1fr);
+  margin-bottom:24px;
+}
+
+.stat-card{padding:22px;border-radius:24px;text-align:center}
+
+.dashboard-grid{
+  grid-template-columns:repeat(3,1fr);
+}
+
+.dashboard-card{
+  border-radius:26px;
+  padding:24px;
+}
+
+.info-list{
+  margin-top:16px;
+  list-style:none;
+  display:grid;
+  gap:10px;
+  color:var(--muted);
+}
+
+.card-big-value{
+  margin:14px 0 6px;
+  color:var(--primary);
+}
+
+.upload-zone{
+  margin-top:22px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  gap:10px;
+  padding:28px;
+  border-radius:24px;
+  border:1.5px dashed var(--border);
+  background:rgba(255,255,255,.12);
+  cursor:pointer;
+}
+
+.upload-zone input{display:none}
+.upload-icon{font-size:1.8rem}
+.upload-result{
+  margin-top:16px;
+  color:var(--muted);
+}
+
+.advice-list,.workflow,.features-grid{
+  display:grid;
+  gap:18px;
+}
+
+.advice-item,.workflow-step,.feature-card{
+  padding:20px;
+  border-radius:22px;
+}
+
+.workflow{
+  grid-template-columns:repeat(5,1fr);
+}
+
+.workflow-step span{
+  width:34px;height:34px;border-radius:12px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:#fff;font-weight:800;
+  margin-bottom:12px;
+}
+
+.features-grid{
+  grid-template-columns:repeat(3,1fr);
+}
+
+.form-row{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+  margin-bottom:14px;
+}
+
+.contact-form textarea{
+  resize:vertical;
+  margin-bottom:14px;
+}
+
+.footer{
+  padding:42px 0 18px;
+  border-top:1px solid var(--border);
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+}
+
+.footer-grid{
+  grid-template-columns:repeat(3,1fr);
+  margin-bottom:24px;
+}
+
+.footer h3,.footer h4{margin-bottom:12px}
+.footer a{display:block;margin-bottom:8px}
+
+.footer-bottom{
+  text-align:center;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+  padding-top:18px;
+}
+
+.bg-orb{
+  position:fixed;
+  border-radius:50%;
+  filter:blur(20px);
+  pointer-events:none;
+  z-index:-1;
+  opacity:.45;
+}
+
+.orb-1{width:260px;height:260px;background:rgba(37,99,235,.22);top:10%;left:-70px}
+.orb-2{width:320px;height:320px;background:rgba(124,58,237,.18);right:-90px;bottom:8%}
+.bg-grid{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background-image:linear-gradient(rgba(128,128,128,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(128,128,128,.06) 1px, transparent 1px);
+  background-size:46px 46px;
+  mask-image:radial-gradient(circle at center, black 40%, transparent 100%);
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(24px);
+  transition:.7s ease;
+}
+
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media (max-width: 1024px){
+  .hero-grid,.chat-layout,.two-col,.dashboard-grid,.features-grid,.footer-grid,.stats-grid,.workflow{
+    grid-template-columns:1fr 1fr;
+  }
+  .workflow{grid-template-columns:repeat(2,1fr)}
+}
+
+@media (max-width: 768px){
+  .nav{position:absolute;top:76px;left:0;right:0;display:none;flex-direction:column;padding:18px;background:var(--bg);border-bottom:1px solid var(--border)}
+  .nav.show{display:flex}
+  .menu-toggle{display:flex}
+  .hero-grid,.chat-layout,.two-col,.dashboard-grid,.features-grid,.footer-grid,.stats-grid,.workflow,.hero-metrics,.hero-preview,.form-row{
+    grid-template-columns:1fr;
+  }
+  .bubble{max-width:88%}
+  .chat-input{flex-direction:column}
+  .section{padding:72px 0}
+}
+</style>
+
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-grid"></div>
+
+  <header class="topbar">
+    <div class="container nav-wrap">
+      <a href="#home" class="logo">
+        <span class="logo-mark">AI</span>
+        <span class="logo-text">Max AgriAI</span>
+      </a>
+
+      <nav class="nav" id="navMenu">
+        <a href="#home">Home</a>
+        <a href="#chat">AI Chat</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#features">Features</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <span class="theme-icon">🌙</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="container hero-grid reveal">
+        <div class="hero-content">
+          <span class="eyebrow">AI Powered Agriculture Intelligence</span>
+          <h1>Smarter crop decisions with real-time AI advisory.</h1>
+          <p>
+            Analyze weather, soil, pests, and market prices in one place with a modern multi-agent farming assistant.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#chat" class="btn btn-primary">Start AI Chat</a>
+            <a href="#dashboard" class="btn btn-secondary">Explore Dashboard</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-card">
+              <strong>24/7</strong>
+              <span>AI Assistance</span>
+            </div>
+            <div class="metric-card">
+              <strong>Real-time</strong>
+              <span>Insights</span>
+            </div>
+            <div class="metric-card">
+              <strong>Smart</strong>
+              <span>Decision Support</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-panel glass">
+          <div class="panel-header">
+            <span class="status-dot"></span>
+            <span>Live Farm Intelligence</span>
+          </div>
+          <div class="hero-preview">
+            <div class="preview-card accent">
+              <p>Soil Moisture</p>
+              <h3>68%</h3>
+              <small>Optimal for tomato crop</small>
+            </div>
+            <div class="preview-card">
+              <p>Weather Alert</p>
+              <h3>Rain in 18h</h3>
+              <small>Delay spraying activity</small>
+            </div>
+            <div class="preview-card">
+              <p>Market Price</p>
+              <h3>₹2,450</h3>
+              <small>Per quintal for onion</small>
+            </div>
+            <div class="preview-card">
+              <p>AI Suggestion</p>
+              <h3>Use IPM</h3>
+              <small>Reduce pest risk by 34%</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section chat-section" id="chat">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="eyebrow">AI Chat UI</span>
+          <h2>Ask anything about crops, weather, soil, or market trends.</h2>
+          <p>Type a query and get instant agricultural guidance from the assistant panel.</p>
+        </div>
+
+        <div class="chat-layout reveal">
+          <div class="chat-window glass">
+            <div class="chat-header">
+              <div>
+                <h3>AgriAI Assistant</h3>
+                <p>Multi-agent support for farmers and agripreneurs</p>
+              </div>
+              <span class="live-pill">Online</span>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+              <div class="message bot">
+                <span class="avatar">AI</span>
+                <div class="bubble">
+                  Hello! I can help with crop advisory, pest detection, weather risk, and market planning.
+                </div>
+              </div>
+            </div>
+
+            <form class="chat-input" id="chatForm">
+              <input type="text" id="chatInput" placeholder="Ask about crop disease, irrigation, fertilizer, or prices..." autocomplete="off" />
+              <button type="submit" class="btn btn-primary">Send</button>
+            </form>
+          </div>
+
+          <aside class="chat-suggestions glass">
+            <h3>Quick prompts</h3>
+            <button class="chip" data-prompt="What fertilizer should I use for wheat?">Fertilizer for wheat</button>
+            <button class="chip" data-prompt="Should I spray pesticide before rain?">Spray before rain?</button>
+            <button class="chip" data-prompt="How much water does tomato need today?">Water for tomato</button>
+            <button class="chip" data-prompt="What is the best time to sell onions?">Best time to sell onions</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="dashboard">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="eyebrow">Crop Advisory Dashboard</span>
+          <h2>Monitor farm conditions from one intelligent dashboard.</h2>
+          <p>Weather, soil, pests, and prices are organized into easy-to-read cards.</p>
+        </div>
+
+        <div class="stats-grid reveal">
+          <div class="stat-card glass">
+            <h3>98%</h3>
+            <p>Recommendation accuracy</p>
+          </div>
+          <div class="stat-card glass">
+            <h3>12 min</h3>
+            <p>Average response time</p>
+          </div>
+          <div class="stat-card glass">
+            <h3>3.2k</h3>
+            <p>Farms supported</p>
+          </div>
+          <div class="stat-card glass">
+            <h3>42%</h3>
+            <p>Better yield planning</p>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="dashboard-card glass reveal">
+            <h3>Weather Insight</h3>
+            <div class="card-big-value">27°C</div>
+            <p>Partly cloudy with moderate humidity and low wind speed.</p>
+            <ul class="info-list">
+              <li>Rain probability: 24%</li>
+              <li>Wind: 8 km/h</li>
+              <li>Humidity: 61%</li>
+            </ul>
+          </article>
+
+          <article class="dashboard-card glass reveal">
+            <h3>Soil Health</h3>
+            <div class="card-big-value">pH 6.8</div>
+            <p>Soil conditions are suitable for most vegetables and cereals.</p>
+            <ul class="info-list">
+              <li>Nitrogen: Medium</li>
+              <li>Phosphorus: Good</li>
+              <li>Moisture: Balanced</li>
+            </ul>
+          </article>
+
+          <article class="dashboard-card glass reveal">
+            <h3>Market Prices</h3>
+            <div class="card-big-value">₹2,450</div>
+            <p>Current market value for onion with improving demand trend.</p>
+            <ul class="info-list">
+              <li>Tomato: ₹1,650/quintal</li>
+              <li>Wheat: ₹2,150/quintal</li>
+              <li>Cotton: ₹6,850/quintal</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pest">
+      <div class="container">
+        <div class="two-col reveal">
+          <div class="glass pest-box">
+            <span class="eyebrow">Pest & Disease Detection</span>
+            <h2>Upload a crop image for diagnosis support.</h2>
+            <p>Use the upload panel to simulate image-based disease analysis.</p>
+
+            <label class="upload-zone" for="imageUpload">
+              <input type="file" id="imageUpload" accept="image/*" />
+              <span class="upload-icon">⬆</span>
+              <strong>Upload crop image</strong>
+              <small>JPEG, PNG, WebP supported</small>
+            </label>
+
+            <div class="upload-result" id="uploadResult">
+              No image selected yet.
+            </div>
+          </div>
+
+          <div class="glass advice-box">
+            <span class="eyebrow">Advisory Output</span>
+            <h2>Recommended actions after diagnosis.</h2>
+            <div class="advice-list">
+              <div class="advice-item">
+                <h4>Leaf Spot Risk</h4>
+                <p>Remove infected leaves and avoid overhead watering.</p>
+              </div>
+              <div class="advice-item">
+                <h4>Fungal Control</h4>
+                <p>Apply preventive fungicide if humidity stays high.</p>
+              </div>
+              <div class="advice-item">
+                <h4>Field Monitoring</h4>
+                <p>Inspect nearby plants and repeat checks every 48 hours.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="agents">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="eyebrow">Multi-Agent Workflow</span>
+          <h2>Intelligent collaboration between specialized AI agents.</h2>
+        </div>
+
+        <div class="workflow reveal">
+          <div class="workflow-step">
+            <span>1</span>
+            <h4>Input Collector</h4>
+            <p>Accepts farm data, crop choice, and user queries.</p>
+          </div>
+          <div class="workflow-step">
+            <span>2</span>
+            <h4>Weather Agent</h4>
+            <p>Checks climate patterns and forecast risk.</p>
+          </div>
+          <div class="workflow-step">
+            <span>3</span>
+            <h4>Soil Agent</h4>
+            <p>Evaluates moisture, pH, and nutrient suitability.</p>
+          </div>
+          <div class="workflow-step">
+            <span>4</span>
+            <h4>Pest Agent</h4>
+            <p>Suggests disease and pest prevention measures.</p>
+          </div>
+          <div class="workflow-step">
+            <span>5</span>
+            <h4>Market Agent</h4>
+            <p>Supports selling decisions using price trends.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="eyebrow">Features</span>
+          <h2>Everything needed for a modern AI agriculture website.</h2>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card glass reveal">
+            <h3>Responsive UI</h3>
+            <p>Works smoothly on mobile, tablet, and desktop screens.</p>
+          </div>
+          <div class="feature-card glass reveal">
+            <h3>Dark/Light Mode</h3>
+            <p>Switch between clean visual themes with one click.</p>
+          </div>
+          <div class="feature-card glass reveal">
+            <h3>Live Dashboard</h3>
+            <p>Display weather, soil, market, and pest insights together.</p>
+          </div>
+          <div class="feature-card glass reveal">
+            <h3>AI Chat</h3>
+            <p>Interactive assistant interface for quick guidance.</p>
+          </div>
+          <div class="feature-card glass reveal">
+            <h3>Smooth Animations</h3>
+            <p>Reveal effects and transitions improve the user experience.</p>
+          </div>
+          <div class="feature-card glass reveal">
+            <h3>Pure Frontend</h3>
+            <p>Built using only HTML, CSS, and JavaScript.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="eyebrow">Contact Form</span>
+          <h2>Send a message for collaboration or project feedback.</h2>
+        </div>
+
+        <form class="contact-form glass reveal" id="contactForm">
+          <div class="form-row">
+            <input type="text" placeholder="Your Name" required />
+            <input type="email" placeholder="Email Address" required />
+          </div>
+          <div class="form-row">
+            <input type="text" placeholder="Subject" required />
+            <input type="text" placeholder="City / Farm Location" />
+          </div>
+          <textarea rows="5" placeholder="Write your message here..." required></textarea>
+          <button type="submit" class="btn btn-primary">Submit Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Max AgriAI</h3>
+        <p>Smart AI-powered advisory platform for modern farming.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#features">Features</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Email: support@agrainexus.ai</p>
+        <p>Phone: +91 98765 43210</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Max AgriAI . All rights reserved.</p>
+    </div>
+  </footer>
+
+  
+
+<script>
+  window.wxOConfiguration = {
+    orchestrationID: "6d32ac6ea7cd4818a9d4265d09c69ca3_c292982a-b308-49e4-ad3e-a69cf6cfc40c",
+    hostURL: "https://au-syd.watson-orchestrate.cloud.ibm.com",
+    rootElementID: "root",
+    deploymentPlatform: "ibmcloud",
+    crn: "crn:v1:bluemix:public:watsonx-orchestrate:au-syd:a/6d32ac6ea7cd4818a9d4265d09c69ca3:c292982a-b308-49e4-ad3e-a69cf6cfc40c::",
+    chatOptions: {
+        agentId: "c19e963c-1f83-4040-8c1e-f9db656c2ddb", 
+    }
+  };
+  setTimeout(function () {
+    const script = document.createElement('script');
+    script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
+    script.addEventListener('load', function () {
+        wxoLoader.init();
+    });
+    document.head.appendChild(script);
+  }, 0);                     
+</script>
+
+
+
+
+</body>
+</html>
